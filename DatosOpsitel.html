@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulso Telecom OSIPTEL · Panel Dinámico</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-2: #16213b;
+      --line: rgba(148, 163, 184, 0.18);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --blue: #3b82f6;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    /* LOGIN */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 410px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .login-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .login-box h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-box p { margin: 0 0 20px; font-size: 13px; color: var(--muted); }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--cyan); }
+    .login-err {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: #fecdd3;
+      font-size: 12px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #04101f;
+    }
+    .btn-soft {
+      background: var(--card-2);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-live {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .btn-live.on {
+      background: var(--emerald);
+      color: #04150e;
+    }
+    .demo-creds {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* SHELL */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.88);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-inline { display: flex; align-items: center; gap: 10px; }
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .nav button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav button.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+    }
+    .user-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .user-pill {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border-radius: 999px;
+      color: #e2e8f0;
+    }
+
+    .container { max-width: 1300px; margin: 0 auto; padding: 22px; }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .head-row h1 { margin: 0 0 3px; font-size: 23px; }
+    .head-row p { margin: 0; font-size: 13px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .banner {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .kpi:hover { border-color: rgba(34, 211, 238, 0.5); transform: translateY(-2px); }
+    .kpi.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35); }
+    .kpi small { color: var(--muted); font-size: 12px; }
+    .kpi strong { display: block; font-size: 25px; margin: 7px 0 3px; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 11px; color: var(--emerald); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .f-item { min-width: 150px; flex: 1; }
+    .f-item label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+    .f-item select, .f-item input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .charts-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      position: relative;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel h2 small { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      background: #020617;
+      border: 1px solid var(--cyan);
+      color: var(--ink);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .tbl-box { overflow: auto; max-height: 410px; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--card-2);
+      color: #cbd5e1;
+      text-align: left;
+      padding: 10px 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    td { padding: 9px 12px; border-top: 1px solid var(--line); color: #e2e8f0; white-space: nowrap; }
+    tr:hover td { background: rgba(34, 211, 238, 0.06); }
+    .tbl-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="tip" class="tooltip"></div>
+
+  <section id="loginView" class="login-wrap">
+    <form class="login-box" id="loginForm">
+      <div class="login-badge">● OSIPTEL · Acceso al Sistema</div>
+      <h1>Iniciar sesión</h1>
+      <p>Usuario y contraseña listos. Haz clic en el botón para ingresar al panel.</p>
+      <div id="loginErr" class="login-err">Usuario o contraseña incorrectos.</div>
+      <div class="field">
+        <label for="userInput">Usuario</label>
+        <input id="userInput" type="text" value="admin" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="passInput">Contraseña</label>
+        <input id="passInput" type="password" value="osiptel2026" autocomplete="current-password" required />
+      </div>
+      <button class="btn btn-primary" type="submit">Entrar al panel</button>
+      <div class="demo-creds">
+        <span>Activo: <strong>admin</strong> / <strong>osiptel2026</strong></span>
+        <button type="button" class="link-btn" id="switchAnalista">Cambiar a analista</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="brand-inline">
+        <div class="pulse"></div>
+        <strong>Pulso Telecom OSIPTEL</strong>
+      </div>
+      <nav class="nav" id="navTabs">
+        <button class="active" data-tab="resumen">Resumen</button>
+        <button data-tab="robos">Equipos robados</button>
+        <button data-tab="cobertura">Cobertura</button>
+        <button data-tab="altas">Altas móviles</button>
+        <button data-tab="reclamos">Reclamos</button>
+      </nav>
+      <div class="user-bar">
+        <span class="user-pill" id="sessionBadge">admin</span>
+        <button class="btn btn-soft" id="logoutBtn" type="button">Salir</button>
+      </div>
+    </header>
+
+    <main class="container" id="workspace"></main>
+  </div>
+
+  <script src="datos.js" onerror="window.__DATOS_ERROR__ = true;"></script>
+  <script>
+    (function () {
+      const USERS = {
+        "admin": { pass: "osiptel2026", rol: "Administrador" },
+        "analista": { pass: "datos123", rol: "Analista de Datos" }
+      };
+
+      const FALLBACK = {
+        robos: [
+          { anio: 2021, mes: 1, cantidad: 39942 }, { anio: 2022, mes: 1, cantidad: 55566 }, { anio: 2023, mes: 1, cantidad: 55669 }
+        ],
+        cobertura: [
+          { anio: 2023, empresa_operadora: "MOVISTAR", departamento: "LIMA", registros: 1200, g2: 400, g3: 900, g4: 1150, g5: 320 },
+          { anio: 2023, empresa_operadora: "CLARO", departamento: "LIMA", registros: 1150, g2: 380, g3: 880, g4: 1120, g5: 300 }
+        ],
+        altas: [
+          { anio: 2023, empresa_operadora: "MOVISTAR", modalidad_contractual: "POSTPAGO", segmento: "RESIDENCIAL", trimestre: "I", cantidad: 45000 },
+          { anio: 2023, empresa_operadora: "CLARO", modalidad_contractual: "PREPAGO", segmento: "RESIDENCIAL", trimestre: "I", cantidad: 52000 }
+        ],
+        reclamos: [
+          { "año": 2023, empresa_operadora: "MOVISTAR", departamento: "LIMA", servicio_involucrado: "Internet fijo", cantidad: 18400 },
+          { "año": 2023, empresa_operadora: "CLARO", departamento: "LIMA", servicio_involucrado: "Servicios móviles", cantidad: 15200 }
+        ]
+      };
+
+      const RAW = (window.DATOS_OSIPTEL && typeof window.DATOS_OSIPTEL === "object") ? window.DATOS_OSIPTEL : FALLBACK;
+      const MESES = ["", "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const fmt = n => new Intl.NumberFormat("es-PE").format(Math.round(Number(n) || 0));
+
+      function normDepto(v) {
+        const s = String(v ?? "").trim();
+        if (!s) return "No especificado";
+        const k = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+        const map = {
+          "ANCASH": "Áncash", "APURIMAC": "Apurímac", "HUANUCO": "Huánuco",
+          "JUNIN": "Junín", "SAN MARTIN": "San Martín", "LIMA Y CALLAO": "Lima y Callao"
+        };
+        return map[k] || k.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      const baseRobos = (Array.isArray(RAW.robos) ? RAW.robos : FALLBACK.robos).filter(r => r && r.mes !== "" && r.mes !== null && r.mes !== undefined);
+      const baseCob = (Array.isArray(RAW.cobertura) ? RAW.cobertura : FALLBACK.cobertura).map(r => ({ ...r, deptoNorm: normDepto(r.departamento) }));
+      const baseAltas = Array.isArray(RAW.altas) ? RAW.altas : FALLBACK.altas;
+      const baseReclamos = (Array.isArray(RAW.reclamos) ? RAW.reclamos : FALLBACK.reclamos).map(r => ({ ...r, anio: r["año"] ?? r.anio, deptoNorm: normDepto(r.departamento) }));
+
+      let simMultiplier = 1;
+      let simTimer = null;
+      let currentTab = "resumen";
+      let resumenMetric = "robos";
+      let sortCol = { idx: null, asc: true };
+
+      const tipEl = document.getElementById("tip");
+      window.showTip = function (e, html) {
+        tipEl.innerHTML = html;
+        tipEl.style.display = "block";
+        tipEl.style.left = (e.clientX + 12) + "px";
+        tipEl.style.top = (e.clientY + 12) + "px";
+      };
+      window.hideTip = function () {
+        tipEl.style.display = "none";
+      };
+      window.addEventListener("mousemove", function (e) {
+        if (tipEl.style.display === "block") {
+          tipEl.style.left = (e.clientX + 12) + "px";
+          tipEl.style.top = (e.clientY + 12) + "px";
+        }
+      });
+
+      function setCreds(u, p) {
+        document.getElementById("userInput").value = u;
+        document.getElementById("passInput").value = p;
+        document.getElementById("loginErr").style.display = "none";
+      }
+
+      document.getElementById("switchAnalista").addEventListener("click", function () {
+        setCreds("analista", "datos123");
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const u = document.getElementById("userInput").value.trim();
+        const p = document.getElementById("passInput").value;
+        if (USERS[u] && USERS[u].pass === p) {
+          document.getElementById("sessionBadge").textContent = `${u} · ${USERS[u].rol}`;
+          document.getElementById("loginView").classList.add("hidden");
+          document.getElementById("appView").classList.remove("hidden");
+          renderView();
+        } else {
+          document.getElementById("loginErr").style.display = "block";
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        stopSim();
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+        setCreds("admin", "osiptel2026");
+      });
+
+      function stopSim() {
+        clearInterval(simTimer);
+        simTimer = null;
+        simMultiplier = 1;
+      }
+
+      function toggleSim() {
+        if (simTimer) {
+          stopSim();
+        } else {
+          simTimer = setInterval(function () {
+            simMultiplier = Number((0.92 + Math.random() * 0.22).toFixed(2));
+            renderView();
+          }, 1800);
+        }
+        renderView();
+      }
+
+      function scaleVal(v) { return (Number(v) || 0) * simMultiplier; }
+
+      function svgBarChart(title, subtitle, items, colorA, colorB) {
+        const w = 540, h = 230, padL = 44, padR = 16, padT = 22, padB = 46;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const max = Math.max(1, ...items.map(x => Number(x.val) || 0));
+        const bw = items.length ? Math.min(54, Math.max(18, (plotW / items.length) * 0.62)) : 30;
+        const gap = items.length ? plotW / items.length : plotW;
+        const gid = "grad_" + Math.random().toString(36).slice(2, 8);
+
+        const bars = items.map(function (it, i) {
+          const val = Number(it.val) || 0;
+          const bh = Math.max(3, (val / max) * plotH);
+          const x = padL + i * gap + (gap - bw) / 2;
+          const y = padT + (plotH - bh);
+          const label = String(it.label);
+          const shortLbl = label.length > 11 ? label.slice(0, 10) + "…" : label;
+          const safeTip = label.replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+          return `
+            <g style="cursor:pointer"
+               onmouseenter="showTip(event, '<strong>${safeTip}</strong><br/>Valor: ${fmt(val)}')"
+               onmouseleave="hideTip()">
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="url(#${gid})" />
+              <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="10">${fmt(val)}</text>
+              <text x="${(x + bw / 2).toFixed(1)}" y="${(h - 14).toFixed(1)}" text-anchor="middle" fill="#94a3b8" font-size="10">${shortLbl}</text>
+            </g>`;
+        }).join("");
+
+        return `
+          <div class="panel">
+            <h2><span>${title}</span><small>${subtitle}</small></h2>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 ${w} ${h}" width="100%" height="230">
+                <defs>
+                  <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="${colorA || "#22d3ee"}" />
+                    <stop offset="100%" stop-color="${colorB || "#3b82f6"}" />
+                  </linearGradient>
+                </defs>
+                <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.25)" />
+                ${bars}
+              </svg>
+            </div>
+          </div>`;
+      }
+
+      function topMap(rows, keyFn, valKey, limit) {
+        const m = new Map();
+        for (const r of rows) {
+          const k = keyFn(r);
+          m.set(k, (m.get(k) || 0) + scaleVal(r[valKey]));
+        }
+        return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit || 6).map(([label, val]) => ({ label, val }));
+      }
+
+      function makeSelect(id, label, arr) {
+        const uniq = ["Todos", ...[...new Set(arr.filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), "es"))];
+        return `<div class="f-item"><label>${label}</label><select id="${id}">${uniq.map(v => `<option value="${v}">${v}</option>`).join("")}</select></div>`;
+      }
+
+      function renderTableBlock(rows, cols, qText, csvName, onRerender) {
+        const q = (qText || "").trim().toLowerCase();
+        let list = q ? rows.filter(r => cols.some(c => String(c.get(r) ?? "").toLowerCase().includes(q))) : [...rows];
+        if (sortCol.idx !== null) {
+          const col = cols[sortCol.idx];
+          list.sort((a, b) => {
+            const av = col.get(a), bv = col.get(b);
+            const d = col.num ? (Number(av) || 0) - (Number(bv) || 0) : String(av ?? "").localeCompare(String(bv ?? ""), "es");
+            return sortCol.asc ? d : -d;
+          });
+        }
+        const viewRows = list.slice(0, 180);
+        const html = `
+          <div class="panel">
+            <h2><span>Detalle de registros</span><small>${fmt(list.length)} filas coinciden</small></h2>
+            <div class="tbl-box">
+              <table>
+                <thead>
+                  <tr>${cols.map((c, i) => `<th data-ci="${i}">${c.label} ${sortCol.idx === i ? (sortCol.asc ? "↑" : "↓") : ""}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${viewRows.map(r => `<tr>${cols.map(c => `<td>${c.num ? fmt(c.get(r)) : (c.get(r) ?? "")}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="tbl-foot">
+              <span>Mostrando ${viewRows.length} de ${fmt(list.length)} registros${simMultiplier !== 1 ? ` · Factor: x${simMultiplier}` : ""}</span>
+              <button class="btn btn-soft" id="dlCsv" type="button">Descargar CSV (${fmt(list.length)})</button>
+            </div>
+          </div>`;
+
+        setTimeout(function () {
+          document.querySelectorAll("th[data-ci]").forEach(function (th) {
+            th.onclick = function () {
+              const idx = Number(th.dataset.ci);
+              sortCol = sortCol.idx === idx ? { idx, asc: !sortCol.asc } : { idx, asc: false };
+              onRerender();
+            };
+          });
+          const dl = document.getElementById("dlCsv");
+          if (dl) {
+            dl.onclick = function () {
+              const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+              const lines = [cols.map(c => esc(c.label)).join(";"), ...list.map(r => cols.map(c => esc(c.get(r))).join(";"))];
+              const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = csvName;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+            };
+          }
+        }, 0);
+
+        return html;
+      }
+
+      function headerControls(title, subtitle) {
+        const srcMsg = window.__DATOS_ERROR__
+          ? "No se pudo leer datos.js; se muestran datos de respaldo."
+          : "Cobertura 2021–2022 corresponde a simulaciones de prueba; Cobertura 2023 al archivo aportado.";
+        return `
+          <div class="head-row">
+            <div><h1>${title}</h1><p>${subtitle}</p></div>
+            <div class="actions">
+              <button class="btn btn-live ${simTimer ? "on" : ""}" id="simBtn" type="button">${simTimer ? "● Simulación activa (Pausar)" : "▶ Simular variación en vivo"}</button>
+              <button class="btn btn-soft" id="resetSim" type="button">Restablecer (x1.00)</button>
+            </div>
+          </div>
+          <div class="banner"><strong>Nota de datos:</strong> ${srcMsg}</div>`;
+      }
+
+      function bindHeaderButtons() {
+        const sBtn = document.getElementById("simBtn");
+        const rBtn = document.getElementById("resetSim");
+        if (sBtn) sBtn.onclick = toggleSim;
+        if (rBtn) rBtn.onclick = function () { stopSim(); renderView(); };
+      }
+
+      function renderResumen() {
+        const cov23 = baseCob.filter(r => Number(r.anio) === 2023);
+        const totRob = baseRobos.reduce((a, r) => a + scaleVal(r.cantidad), 0);
+        const totCov23 = cov23.reduce((a, r) => a + scaleVal(r.registros), 0);
+        const totAlt = baseAltas.reduce((a, r) => a + scaleVal(r.cantidad), 0);
+        const totRec = baseReclamos.reduce((a, r) => a + scaleVal(r.cantidad), 0);
+
+        const seriesMap = {
+          robos: {
+            title: "Robos por año", sub: "Suma mensual",
+            items: [2021, 2022, 2023].map(y => ({ label: String(y), val: baseRobos.filter(r => Number(r.anio) === y).reduce((a, r) => a + scaleVal(r.cantidad), 0) })),
+            c1: "#22d3ee", c2: "#2563eb"
+          },
+          cobertura: {
+            title: "Cobertura 2023 por tecnología", sub: "Registros declarados",
+            items: ["g2", "g3", "g4", "g5"].map((g, i) => ({ label: ["2G", "3G", "4G", "5G"][i], val: cov23.reduce((a, r) => a + scaleVal(r[g]), 0) })),
+            c1: "#34d399", c2: "#059669"
+          },
+          altas: {
+            title: "Altas móviles por año", sub: "2021–2023",
+            items: [2021, 2022, 2023].map(y => ({ label: String(y), val: baseAltas.filter(r => Number(r.anio) === y).reduce((a, r) => a + scaleVal(r.cantidad), 0) })),
+            c1: "#a78bfa", c2: "#6d28d9"
+          },
+          reclamos: {
+            title: "Reclamos por año", sub: "2021–2023",
+            items: [2021, 2022, 2023].map(y => ({ label: String(y), val: baseReclamos.filter(r => Number(r.anio) === y).reduce((a, r) => a + scaleVal(r.cantidad), 0) })),
+            c1: "#fbbf24", c2: "#d97706"
+          }
+        };
+        const cur = seriesMap[resumenMetric] || seriesMap.robos;
+
+        document.getElementById("workspace").innerHTML = `
+          ${headerControls("Centro de Monitoreo Dinámico", "Haz clic en una tarjeta KPI para cambiar el gráfico principal")}
+          <div class="kpi-grid">
+            <div class="kpi ${resumenMetric === "robos" ? "selected" : ""}" data-m="robos"><small>Equipos robados</small><strong>${fmt(totRob)}</strong><span>${baseRobos.length} meses</span></div>
+            <div class="kpi ${resumenMetric === "cobertura" ? "selected" : ""}" data-m="cobertura"><small>Cobertura 2023</small><strong>${fmt(totCov23)}</strong><span>Registros oficiales</span></div>
+            <div class="kpi ${resumenMetric === "altas" ? "selected" : ""}" data-m="altas"><small>Altas móviles</small><strong>${fmt(totAlt)}</strong><span>2021–2023</span></div>
+            <div class="kpi ${resumenMetric === "reclamos" ? "selected" : ""}" data-m="reclamos"><small>Reclamos</small><strong>${fmt(totRec)}</strong><span>2021–2023</span></div>
+          </div>
+          <div class="charts-2">
+            ${svgBarChart(cur.title, cur.sub, cur.items, cur.c1, cur.c2)}
+            ${svgBarChart("Top servicios con reclamos", "2021–2023", topMap(baseReclamos, r => r.servicio_involucrado, "cantidad", 6), "#fb7185", "#e11d48")}
+          </div>
+        `;
+        bindHeaderButtons();
+        document.querySelectorAll(".kpi[data-m]").forEach(function (k) {
+          k.onclick = function () { resumenMetric = k.dataset.m; renderResumen(); };
+        });
+      }
+
+      function renderRobos() {
+        sortCol = { idx: null, asc: true };
+        document.getElementById("workspace").innerHTML = `
+          ${headerControls("Equipos Móviles Robados", "Filtra por año o busca mes y cantidad")}
+          <div class="filters">
+            ${makeSelect("fAnio", "Año", ["2021", "2022", "2023"])}
+            <div class="f-item"><label>Buscar</label><input id="fQ" placeholder="Ej. Ene o 55000" /></div>
+            <button class="btn btn-soft" id="fClr" type="button">Limpiar</button>
+          </div>
+          <div id="subOut"></div>
+        `;
+        bindHeaderButtons();
+        const cols = [
+          { label: "Año", get: r => r.anio, num: false },
+          { label: "Mes", get: r => MESES[Number(r.mes)] || r.mes, num: false },
+          { label: "Cantidad", get: r => scaleVal(r.cantidad), num: true }
+        ];
+        const paint = function () {
+          const y = document.getElementById("fAnio").value;
+          const q = document.getElementById("fQ").value;
+          const rows = baseRobos.filter(r => y === "Todos" || String(r.anio) === y);
+          const total = rows.reduce((a, r) => a + scaleVal(r.cantidad), 0);
+          document.getElementById("subOut").innerHTML = `
+            <div class="kpi-grid">
+              <div class="kpi"><small>Total robos</small><strong>${fmt(total)}</strong><span>Filtro actual</span></div>
+              <div class="kpi"><small>Promedio mensual</small><strong>${fmt(rows.length ? total / rows.length : 0)}</strong><span>${rows.length} meses</span></div>
+            </div>
+            <div class="charts-2">
+              ${svgBarChart("Robos por mes (Top 6)", "Filtro actual", topMap(rows, r => MESES[Number(r.mes)] || r.mes, "cantidad", 6))}
+              ${svgBarChart("Robos por año", "2021–2023", [2021, 2022, 2023].map(yr => ({ label: String(yr), val: baseRobos.filter(x => Number(x.anio) === yr).reduce((a, x) => a + scaleVal(x.cantidad), 0) })), "#a78bfa", "#6d28d9")}
+            </div>
+            ${renderTableBlock(rows, cols, q, "osiptel_robos.csv", paint)}
+          `;
+        };
+        ["fAnio", "fQ"].forEach(id => document.getElementById(id).addEventListener("input", paint));
+        document.getElementById("fClr").onclick = function () { document.getElementById("fAnio").value = "Todos"; document.getElementById("fQ").value = ""; paint(); };
+        paint();
+      }
+
+      function renderCobertura() {
+        sortCol = { idx: null, asc: true };
+        document.getElementById("workspace").innerHTML = `
+          ${headerControls("Cobertura Móvil", "Filtra por año, operadora y departamento")}
+          <div class="filters">
+            ${makeSelect("fAnio", "Año", ["2023", "2022", "2021"])}
+            ${makeSelect("fOp", "Operadora", baseCob.map(r => r.empresa_operadora))}
+            ${makeSelect("fDep", "Departamento", baseCob.map(r => r.deptoNorm))}
+            <div class="f-item"><label>Buscar</label><input id="fQ" placeholder="Filtrar..." /></div>
+            <button class="btn btn-soft" id="fClr" type="button">Limpiar</button>
+          </div>
+          <div id="subOut"></div>
+        `;
+        bindHeaderButtons();
+        const cols = [
+          { label: "Año", get: r => r.anio, num: false },
+          { label: "Operadora", get: r => r.empresa_operadora, num: false },
+          { label: "Departamento", get: r => r.deptoNorm, num: false },
+          { label: "Registros", get: r => scaleVal(r.registros), num: true },
+          { label: "2G", get: r => scaleVal(r.g2), num: true },
+          { label: "3G", get: r => scaleVal(r.g3), num: true },
+          { label: "4G", get: r => scaleVal(r.g4), num: true },
+          { label: "5G", get: r => scaleVal(r.g5), num: true }
+        ];
+        const paint = function () {
+          const y = document.getElementById("fAnio").value, op = document.getElementById("fOp").value, dep = document.getElementById("fDep").value, q = document.getElementById("fQ").value;
+          const rows = baseCob.filter(r => (y === "Todos" || String(r.anio) === y) && (op === "Todos" || r.empresa_operadora === op) && (dep === "Todos" || r.deptoNorm === dep));
+          document.getElementById("subOut").innerHTML = `
+            <div class="kpi-grid">
+              <div class="kpi"><small>Registros</small><strong>${fmt(rows.reduce((a, r) => a + scaleVal(r.registros), 0))}</strong><span>Filtro actual</span></div>
+              <div class="kpi"><small>Con 4G</small><strong>${fmt(rows.reduce((a, r) => a + scaleVal(r.g4), 0))}</strong><span>Declarado</span></div>
+              <div class="kpi"><small>Con 5G</small><strong>${fmt(rows.reduce((a, r) => a + scaleVal(r.g5), 0))}</strong><span>Declarado</span></div>
+            </div>
+            <div class="charts-2">
+              ${svgBarChart("Registros por tecnología", "Filtro actual", ["g2", "g3", "g4", "g5"].map((g, i) => ({ label: ["2G", "3G", "4G", "5G"][i], val: rows.reduce((a, r) => a + scaleVal(r[g]), 0) })), "#34d399", "#059669")}
+              ${svgBarChart("Top departamentos", "Por registros", topMap(rows, r => r.deptoNorm, "registros", 6))}
+            </div>
+            ${renderTableBlock(rows, cols, q, "osiptel_cobertura.csv", paint)}
+          `;
+        };
+        ["fAnio", "fOp", "fDep", "fQ"].forEach(id => document.getElementById(id).addEventListener("input", paint));
+        document.getElementById("fClr").onclick = function () { ["fAnio", "fOp", "fDep"].forEach(id => document.getElementById(id).value = "Todos"); document.getElementById("fQ").value = ""; paint(); };
+        paint();
+      }
+
+      function renderAltas() {
+        sortCol = { idx: null, asc: true };
+        document.getElementById("workspace").innerHTML = `
+          ${headerControls("Altas Móviles", "Filtra por año, operadora y modalidad")}
+          <div class="filters">
+            ${makeSelect("fAnio", "Año", ["2021", "2022", "2023"])}
+            ${makeSelect("fOp", "Operadora", baseAltas.map(r => r.empresa_operadora))}
+            ${makeSelect("fMod", "Modalidad", baseAltas.map(r => r.modalidad_contractual))}
+            <div class="f-item"><label>Buscar</label><input id="fQ" placeholder="Segmento, trimestre..." /></div>
+            <button class="btn btn-soft" id="fClr" type="button">Limpiar</button>
+          </div>
+          <div id="subOut"></div>
+        `;
+        bindHeaderButtons();
+        const cols = [
+          { label: "Año", get: r => r.anio, num: false },
+          { label: "Operadora", get: r => r.empresa_operadora, num: false },
+          { label: "Modalidad", get: r => r.modalidad_contractual, num: false },
+          { label: "Segmento", get: r => r.segmento, num: false },
+          { label: "Trimestre", get: r => r.trimestre, num: false },
+          { label: "Cantidad", get: r => scaleVal(r.cantidad), num: true }
+        ];
+        const paint = function () {
+          const y = document.getElementById("fAnio").value, op = document.getElementById("fOp").value, mod = document.getElementById("fMod").value, q = document.getElementById("fQ").value;
+          const rows = baseAltas.filter(r => (y === "Todos" || String(r.anio) === y) && (op === "Todos" || r.empresa_operadora === op) && (mod === "Todos" || r.modalidad_contractual === mod));
+          document.getElementById("subOut").innerHTML = `
+            <div class="kpi-grid">
+              <div class="kpi"><small>Total altas</small><strong>${fmt(rows.reduce((a, r) => a + scaleVal(r.cantidad), 0))}</strong><span>Filtro actual</span></div>
+              <div class="kpi"><small>Operadoras</small><strong>${new Set(rows.map(r => r.empresa_operadora)).size}</strong><span>En selección</span></div>
+            </div>
+            <div class="charts-2">
+              ${svgBarChart("Altas por operadora", "Top 6", topMap(rows, r => r.empresa_operadora, "cantidad", 6), "#a78bfa", "#6d28d9")}
+              ${svgBarChart("Altas por modalidad", "Filtro actual", topMap(rows, r => r.modalidad_contractual, "cantidad", 5))}
+            </div>
+            ${renderTableBlock(rows, cols, q, "osiptel_altas.csv", paint)}
+          `;
+        };
+        ["fAnio", "fOp", "fMod", "fQ"].forEach(id => document.getElementById(id).addEventListener("input", paint));
+        document.getElementById("fClr").onclick = function () { ["fAnio", "fOp", "fMod"].forEach(id => document.getElementById(id).value = "Todos"); document.getElementById("fQ").value = ""; paint(); };
+        paint();
+      }
+
+      function renderReclamos() {
+        sortCol = { idx: null, asc: true };
+        document.getElementById("workspace").innerHTML = `
+          ${headerControls("Reclamos Presentados", "Filtra por año, operadora, departamento o servicio")}
+          <div class="filters">
+            ${makeSelect("fAnio", "Año", ["2021", "2022", "2023"])}
+            ${makeSelect("fOp", "Operadora", baseReclamos.map(r => r.empresa_operadora))}
+            ${makeSelect("fDep", "Departamento", baseReclamos.map(r => r.deptoNorm))}
+            <div class="f-item"><label>Buscar servicio u operadora</label><input id="fQ" placeholder="Ej. Internet fijo..." /></div>
+            <button class="btn btn-soft" id="fClr" type="button">Limpiar</button>
+          </div>
+          <div id="subOut"></div>
+        `;
+        bindHeaderButtons();
+        const cols = [
+          { label: "Año", get: r => r.anio, num: false },
+          { label: "Operadora", get: r => r.empresa_operadora, num: false },
+          { label: "Departamento", get: r => r.deptoNorm, num: false },
+          { label: "Servicio", get: r => r.servicio_involucrado, num: false },
+          { label: "Reclamos", get: r => scaleVal(r.cantidad), num: true }
+        ];
+        const paint = function () {
+          const y = document.getElementById("fAnio").value, op = document.getElementById("fOp").value, dep = document.getElementById("fDep").value, q = document.getElementById("fQ").value;
+          const rows = baseReclamos.filter(r => (y === "Todos" || String(r.anio) === y) && (op === "Todos" || r.empresa_operadora === op) && (dep === "Todos" || r.deptoNorm === dep));
+          document.getElementById("subOut").innerHTML = `
+            <div class="kpi-grid">
+              <div class="kpi"><small>Total reclamos</small><strong>${fmt(rows.reduce((a, r) => a + scaleVal(r.cantidad), 0))}</strong><span>Filtro actual</span></div>
+              <div class="kpi"><small>Servicios</small><strong>${new Set(rows.map(r => r.servicio_involucrado)).size}</strong><span>Categorías</span></div>
+            </div>
+            <div class="charts-2">
+              ${svgBarChart("Top servicios", "Por reclamos", topMap(rows, r => r.servicio_involucrado, "cantidad", 6), "#fbbf24", "#d97706")}
+              ${svgBarChart("Top operadoras", "Por reclamos", topMap(rows, r => r.empresa_operadora, "cantidad", 6), "#fb7185", "#e11d48")}
+            </div>
+            ${renderTableBlock(rows, cols, q, "osiptel_reclamos.csv", paint)}
+          `;
+        };
+        ["fAnio", "fOp", "fDep", "fQ"].forEach(id => document.getElementById(id).addEventListener("input", paint));
+        document.getElementById("fClr").onclick = function () { ["fAnio", "fOp", "fDep"].forEach(id => document.getElementById(id).value = "Todos"); document.getElementById("fQ").value = ""; paint(); };
+        paint();
+      }
+
+      const views = { resumen: renderResumen, robos: renderRobos, cobertura: renderCobertura, altas: renderAltas, reclamos: renderReclamos };
+      function renderView() { (views[currentTab] || renderResumen)(); }
+
+      document.querySelectorAll("#navTabs button").forEach(function (btn) {
+        btn.onclick = function () {
+          currentTab = btn.dataset.tab;
+          document.querySelectorAll("#navTabs button").forEach(b => b.classList.toggle("active", b === btn));
+          renderView();
+        };
+      });
+    })();
+  </script>
+</body>
+</html>
