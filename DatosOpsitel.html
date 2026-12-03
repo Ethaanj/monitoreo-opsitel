@@ -6,24 +6,24 @@
   <title>Pulso Telecom OSIPTEL · Panel Dinámico</title>
   <style>
     :root {
-      --bg: #070b14;
-      --card: #0f172a;
-      --card-2: #16213b;
-      --line: rgba(148, 163, 184, 0.18);
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --blue: #3b82f6;
-      --violet: #a78bfa;
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --rose: #fb7185;
+      --navy: #0f294a;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --card-2: #eef2f6;
+      --line: #dbe3ec;
+      --ink: #0f172a;
+      --muted: #5b6b7f;
+      --blue: #1d4ed8;
+      --teal: #0f766e;
+      --amber: #d97706;
+      --purple: #6d28d9;
+      --rose: #be123c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 15% 10%, #172554 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
     }
@@ -36,15 +36,16 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 34%, var(--bg) 34%, var(--bg) 100%);
     }
     .login-box {
       width: 100%;
       max-width: 410px;
-      background: rgba(15, 23, 42, 0.96);
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 40px rgba(15, 41, 74, 0.14);
     }
     .login-badge {
       display: inline-flex;
@@ -54,9 +55,9 @@
       font-weight: 700;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--blue);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
       padding: 5px 10px;
       border-radius: 999px;
       margin-bottom: 14px;
@@ -67,7 +68,7 @@
     .field label {
       display: block;
       font-size: 12px;
-      color: #cbd5e1;
+      color: #334155;
       margin-bottom: 6px;
       font-weight: 600;
     }
@@ -75,21 +76,21 @@
       width: 100%;
       padding: 11px 13px;
       border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       color: var(--ink);
       font-size: 14px;
       outline: none;
     }
-    .field input:focus { border-color: var(--cyan); }
+    .field input:focus { border-color: var(--blue); }
     .login-err {
       display: none;
       margin-bottom: 14px;
       padding: 10px 12px;
       border-radius: 8px;
-      background: rgba(251, 113, 133, 0.14);
-      border: 1px solid rgba(251, 113, 133, 0.4);
-      color: #fecdd3;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: var(--rose);
       font-size: 12px;
     }
     .btn {
@@ -103,22 +104,23 @@
     .btn-primary {
       width: 100%;
       padding: 12px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #04101f;
+      background: var(--blue);
+      color: #ffffff;
     }
     .btn-soft {
-      background: var(--card-2);
+      background: #ffffff;
       color: var(--ink);
-      border: 1px solid var(--line);
+      border: 1px solid #cbd5e1;
     }
     .btn-live {
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--emerald);
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: #f0fdfa;
+      color: var(--teal);
+      border: 1px solid #99f6e4;
     }
     .btn-live.on {
-      background: var(--emerald);
-      color: #04150e;
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
     }
     .demo-creds {
       margin-top: 16px;
@@ -134,66 +136,71 @@
     .link-btn {
       background: none;
       border: 0;
-      color: var(--cyan);
+      color: var(--blue);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       text-decoration: underline;
     }
 
-    /* SHELL */
+    /* BARRA SUPERIOR */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 20, 0.88);
-      border-bottom: 1px solid var(--line);
+      background: var(--navy);
+      color: #ffffff;
       padding: 12px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 41, 74, 0.18);
     }
     .brand-inline { display: flex; align-items: center; gap: 10px; }
     .pulse {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
+      background: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
     }
     .nav {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.1);
       padding: 4px;
       border-radius: 10px;
-      border: 1px solid var(--line);
     }
     .nav button {
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: #cbd5e1;
       padding: 7px 13px;
       border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
+    .nav button:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
     .nav button.active {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #fff;
+      background: var(--blue);
+      color: #ffffff;
     }
     .user-bar { display: flex; align-items: center; gap: 10px; font-size: 12px; }
     .user-pill {
-      background: var(--card-2);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 6px 11px;
       border-radius: 999px;
-      color: #e2e8f0;
+      color: #f8fafc;
+    }
+    .topbar .btn-soft {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .container { max-width: 1300px; margin: 0 auto; padding: 22px; }
@@ -205,14 +212,14 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .head-row h1 { margin: 0 0 3px; font-size: 23px; }
+    .head-row h1 { margin: 0 0 3px; font-size: 23px; color: var(--ink); }
     .head-row p { margin: 0; font-size: 13px; color: var(--muted); }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .banner {
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
-      color: #fde68a;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 12px;
@@ -231,13 +238,14 @@
       border-radius: 12px;
       padding: 16px;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       transition: border-color 0.2s, transform 0.15s;
     }
-    .kpi:hover { border-color: rgba(34, 211, 238, 0.5); transform: translateY(-2px); }
-    .kpi.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35); }
-    .kpi small { color: var(--muted); font-size: 12px; }
-    .kpi strong { display: block; font-size: 25px; margin: 7px 0 3px; font-variant-numeric: tabular-nums; }
-    .kpi span { font-size: 11px; color: var(--emerald); }
+    .kpi:hover { border-color: #93c5fd; transform: translateY(-2px); }
+    .kpi.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15); }
+    .kpi small { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .kpi strong { display: block; font-size: 25px; margin: 7px 0 3px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 11px; color: var(--teal); font-weight: 600; }
 
     .filters {
       display: flex;
@@ -257,14 +265,15 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
+      font-weight: 700;
       margin-bottom: 5px;
     }
     .f-item select, .f-item input {
       width: 100%;
       padding: 9px 11px;
       border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--card-2);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
       color: var(--ink);
       font-size: 13px;
     }
@@ -281,10 +290,12 @@
       border-radius: 12px;
       padding: 18px;
       position: relative;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     .panel h2 {
       margin: 0 0 12px;
       font-size: 15px;
+      color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -297,13 +308,12 @@
       position: fixed;
       pointer-events: none;
       z-index: 50;
-      background: #020617;
-      border: 1px solid var(--cyan);
-      color: var(--ink);
+      background: var(--navy);
+      color: #ffffff;
       padding: 7px 10px;
       border-radius: 8px;
       font-size: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.25);
       display: none;
     }
 
@@ -313,14 +323,15 @@
       position: sticky;
       top: 0;
       background: var(--card-2);
-      color: #cbd5e1;
+      color: #334155;
       text-align: left;
       padding: 10px 12px;
       cursor: pointer;
       user-select: none;
+      border-bottom: 1px solid var(--line);
     }
-    td { padding: 9px 12px; border-top: 1px solid var(--line); color: #e2e8f0; white-space: nowrap; }
-    tr:hover td { background: rgba(34, 211, 238, 0.06); }
+    td { padding: 9px 12px; border-top: 1px solid var(--line); color: #1e293b; white-space: nowrap; }
+    tr:hover td { background: #f8fafc; }
     .tbl-foot {
       display: flex;
       flex-wrap: wrap;
@@ -390,7 +401,9 @@
 
       const FALLBACK = {
         robos: [
-          { anio: 2021, mes: 1, cantidad: 39942 }, { anio: 2022, mes: 1, cantidad: 55566 }, { anio: 2023, mes: 1, cantidad: 55669 }
+          { anio: 2021, mes: 1, cantidad: 39942 },
+          { anio: 2022, mes: 1, cantidad: 55566 },
+          { anio: 2023, mes: 1, cantidad: 55669 }
         ],
         cobertura: [
           { anio: 2023, empresa_operadora: "MOVISTAR", departamento: "LIMA", registros: 1200, g2: 400, g3: 900, g4: 1150, g5: 320 },
@@ -415,16 +428,23 @@
         if (!s) return "No especificado";
         const k = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
         const map = {
-          "ANCASH": "Áncash", "APURIMAC": "Apurímac", "HUANUCO": "Huánuco",
-          "JUNIN": "Junín", "SAN MARTIN": "San Martín", "LIMA Y CALLAO": "Lima y Callao"
+          "ANCASH": "Áncash",
+          "APURIMAC": "Apurímac",
+          "HUANUCO": "Huánuco",
+          "JUNIN": "Junín",
+          "SAN MARTIN": "San Martín",
+          "LIMA Y CALLAO": "Lima y Callao"
         };
         return map[k] || k.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
       }
 
-      const baseRobos = (Array.isArray(RAW.robos) ? RAW.robos : FALLBACK.robos).filter(r => r && r.mes !== "" && r.mes !== null && r.mes !== undefined);
-      const baseCob = (Array.isArray(RAW.cobertura) ? RAW.cobertura : FALLBACK.cobertura).map(r => ({ ...r, deptoNorm: normDepto(r.departamento) }));
+      const baseRobos = (Array.isArray(RAW.robos) ? RAW.robos : FALLBACK.robos)
+        .filter(r => r && r.mes !== "" && r.mes !== null && r.mes !== undefined);
+      const baseCob = (Array.isArray(RAW.cobertura) ? RAW.cobertura : FALLBACK.cobertura)
+        .map(r => ({ ...r, deptoNorm: normDepto(r.departamento) }));
       const baseAltas = Array.isArray(RAW.altas) ? RAW.altas : FALLBACK.altas;
-      const baseReclamos = (Array.isArray(RAW.reclamos) ? RAW.reclamos : FALLBACK.reclamos).map(r => ({ ...r, anio: r["año"] ?? r.anio, deptoNorm: normDepto(r.departamento) }));
+      const baseReclamos = (Array.isArray(RAW.reclamos) ? RAW.reclamos : FALLBACK.reclamos)
+        .map(r => ({ ...r, anio: r["año"] ?? r.anio, deptoNorm: normDepto(r.departamento) }));
 
       let simMultiplier = 1;
       let simTimer = null;
@@ -498,16 +518,18 @@
         renderView();
       }
 
-      function scaleVal(v) { return (Number(v) || 0) * simMultiplier; }
+      function scaleVal(v) {
+        return (Number(v) || 0) * simMultiplier;
+      }
 
-      function svgBarChart(title, subtitle, items, colorA, colorB) {
+      function svgBarChart(title, subtitle, items, fillColor) {
         const w = 540, h = 230, padL = 44, padR = 16, padT = 22, padB = 46;
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
         const max = Math.max(1, ...items.map(x => Number(x.val) || 0));
         const bw = items.length ? Math.min(54, Math.max(18, (plotW / items.length) * 0.62)) : 30;
         const gap = items.length ? plotW / items.length : plotW;
-        const gid = "grad_" + Math.random().toString(36).slice(2, 8);
+        const col = fillColor || "#1d4ed8";
 
         const bars = items.map(function (it, i) {
           const val = Number(it.val) || 0;
@@ -521,9 +543,9 @@
             <g style="cursor:pointer"
                onmouseenter="showTip(event, '<strong>${safeTip}</strong><br/>Valor: ${fmt(val)}')"
                onmouseleave="hideTip()">
-              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="url(#${gid})" />
-              <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="10">${fmt(val)}</text>
-              <text x="${(x + bw / 2).toFixed(1)}" y="${(h - 14).toFixed(1)}" text-anchor="middle" fill="#94a3b8" font-size="10">${shortLbl}</text>
+              <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${col}" />
+              <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#334155" font-weight="600" font-size="10">${fmt(val)}</text>
+              <text x="${(x + bw / 2).toFixed(1)}" y="${(h - 14).toFixed(1)}" text-anchor="middle" fill="#64748b" font-size="10">${shortLbl}</text>
             </g>`;
         }).join("");
 
@@ -532,13 +554,7 @@
             <h2><span>${title}</span><small>${subtitle}</small></h2>
             <div class="svg-wrap">
               <svg viewBox="0 0 ${w} ${h}" width="100%" height="230">
-                <defs>
-                  <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="${colorA || "#22d3ee"}" />
-                    <stop offset="100%" stop-color="${colorB || "#3b82f6"}" />
-                  </linearGradient>
-                </defs>
-                <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.25)" />
+                <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.5" />
                 ${bars}
               </svg>
             </div>
@@ -650,22 +666,22 @@
           robos: {
             title: "Robos por año", sub: "Suma mensual",
             items: [2021, 2022, 2023].map(y => ({ label: String(y), val: baseRobos.filter(r => Number(r.anio) === y).reduce((a, r) => a + scaleVal(r.cantidad), 0) })),
-            c1: "#22d3ee", c2: "#2563eb"
+            col: "#1d4ed8"
           },
           cobertura: {
             title: "Cobertura 2023 por tecnología", sub: "Registros declarados",
             items: ["g2", "g3", "g4", "g5"].map((g, i) => ({ label: ["2G", "3G", "4G", "5G"][i], val: cov23.reduce((a, r) => a + scaleVal(r[g]), 0) })),
-            c1: "#34d399", c2: "#059669"
+            col: "#0f766e"
           },
           altas: {
             title: "Altas móviles por año", sub: "2021–2023",
             items: [2021, 2022, 2023].map(y => ({ label: String(y), val: baseAltas.filter(r => Number(r.anio) === y).reduce((a, r) => a + scaleVal(r.cantidad), 0) })),
-            c1: "#a78bfa", c2: "#6d28d9"
+            col: "#6d28d9"
           },
           reclamos: {
             title: "Reclamos por año", sub: "2021–2023",
             items: [2021, 2022, 2023].map(y => ({ label: String(y), val: baseReclamos.filter(r => Number(r.anio) === y).reduce((a, r) => a + scaleVal(r.cantidad), 0) })),
-            c1: "#fbbf24", c2: "#d97706"
+            col: "#d97706"
           }
         };
         const cur = seriesMap[resumenMetric] || seriesMap.robos;
@@ -679,8 +695,8 @@
             <div class="kpi ${resumenMetric === "reclamos" ? "selected" : ""}" data-m="reclamos"><small>Reclamos</small><strong>${fmt(totRec)}</strong><span>2021–2023</span></div>
           </div>
           <div class="charts-2">
-            ${svgBarChart(cur.title, cur.sub, cur.items, cur.c1, cur.c2)}
-            ${svgBarChart("Top servicios con reclamos", "2021–2023", topMap(baseReclamos, r => r.servicio_involucrado, "cantidad", 6), "#fb7185", "#e11d48")}
+            ${svgBarChart(cur.title, cur.sub, cur.items, cur.col)}
+            ${svgBarChart("Top servicios con reclamos", "2021–2023", topMap(baseReclamos, r => r.servicio_involucrado, "cantidad", 6), "#d97706")}
           </div>
         `;
         bindHeaderButtons();
@@ -717,8 +733,8 @@
               <div class="kpi"><small>Promedio mensual</small><strong>${fmt(rows.length ? total / rows.length : 0)}</strong><span>${rows.length} meses</span></div>
             </div>
             <div class="charts-2">
-              ${svgBarChart("Robos por mes (Top 6)", "Filtro actual", topMap(rows, r => MESES[Number(r.mes)] || r.mes, "cantidad", 6))}
-              ${svgBarChart("Robos por año", "2021–2023", [2021, 2022, 2023].map(yr => ({ label: String(yr), val: baseRobos.filter(x => Number(x.anio) === yr).reduce((a, x) => a + scaleVal(x.cantidad), 0) })), "#a78bfa", "#6d28d9")}
+              ${svgBarChart("Robos por mes (Top 6)", "Filtro actual", topMap(rows, r => MESES[Number(r.mes)] || r.mes, "cantidad", 6), "#1d4ed8")}
+              ${svgBarChart("Robos por año", "2021–2023", [2021, 2022, 2023].map(yr => ({ label: String(yr), val: baseRobos.filter(x => Number(x.anio) === yr).reduce((a, x) => a + scaleVal(x.cantidad), 0) })), "#0f766e")}
             </div>
             ${renderTableBlock(rows, cols, q, "osiptel_robos.csv", paint)}
           `;
@@ -762,8 +778,8 @@
               <div class="kpi"><small>Con 5G</small><strong>${fmt(rows.reduce((a, r) => a + scaleVal(r.g5), 0))}</strong><span>Declarado</span></div>
             </div>
             <div class="charts-2">
-              ${svgBarChart("Registros por tecnología", "Filtro actual", ["g2", "g3", "g4", "g5"].map((g, i) => ({ label: ["2G", "3G", "4G", "5G"][i], val: rows.reduce((a, r) => a + scaleVal(r[g]), 0) })), "#34d399", "#059669")}
-              ${svgBarChart("Top departamentos", "Por registros", topMap(rows, r => r.deptoNorm, "registros", 6))}
+              ${svgBarChart("Registros por tecnología", "Filtro actual", ["g2", "g3", "g4", "g5"].map((g, i) => ({ label: ["2G", "3G", "4G", "5G"][i], val: rows.reduce((a, r) => a + scaleVal(r[g]), 0) })), "#0f766e")}
+              ${svgBarChart("Top departamentos", "Por registros", topMap(rows, r => r.deptoNorm, "registros", 6), "#1d4ed8")}
             </div>
             ${renderTableBlock(rows, cols, q, "osiptel_cobertura.csv", paint)}
           `;
@@ -804,8 +820,8 @@
               <div class="kpi"><small>Operadoras</small><strong>${new Set(rows.map(r => r.empresa_operadora)).size}</strong><span>En selección</span></div>
             </div>
             <div class="charts-2">
-              ${svgBarChart("Altas por operadora", "Top 6", topMap(rows, r => r.empresa_operadora, "cantidad", 6), "#a78bfa", "#6d28d9")}
-              ${svgBarChart("Altas por modalidad", "Filtro actual", topMap(rows, r => r.modalidad_contractual, "cantidad", 5))}
+              ${svgBarChart("Altas por operadora", "Top 6", topMap(rows, r => r.empresa_operadora, "cantidad", 6), "#6d28d9")}
+              ${svgBarChart("Altas por modalidad", "Filtro actual", topMap(rows, r => r.modalidad_contractual, "cantidad", 5), "#0f766e")}
             </div>
             ${renderTableBlock(rows, cols, q, "osiptel_altas.csv", paint)}
           `;
@@ -823,7 +839,7 @@
             ${makeSelect("fAnio", "Año", ["2021", "2022", "2023"])}
             ${makeSelect("fOp", "Operadora", baseReclamos.map(r => r.empresa_operadora))}
             ${makeSelect("fDep", "Departamento", baseReclamos.map(r => r.deptoNorm))}
-            <div class="f-item"><label>Buscar servicio u operadora</label><input id="fQ" placeholder="Ej. Internet fijo..." /></div>
+            <div class="f-item"><label>Buscar</label><input id="fQ" placeholder="Ej. Internet fijo..." /></div>
             <button class="btn btn-soft" id="fClr" type="button">Limpiar</button>
           </div>
           <div id="subOut"></div>
@@ -845,8 +861,8 @@
               <div class="kpi"><small>Servicios</small><strong>${new Set(rows.map(r => r.servicio_involucrado)).size}</strong><span>Categorías</span></div>
             </div>
             <div class="charts-2">
-              ${svgBarChart("Top servicios", "Por reclamos", topMap(rows, r => r.servicio_involucrado, "cantidad", 6), "#fbbf24", "#d97706")}
-              ${svgBarChart("Top operadoras", "Por reclamos", topMap(rows, r => r.empresa_operadora, "cantidad", 6), "#fb7185", "#e11d48")}
+              ${svgBarChart("Top servicios", "Por reclamos", topMap(rows, r => r.servicio_involucrado, "cantidad", 6), "#d97706")}
+              ${svgBarChart("Top operadoras", "Por reclamos", topMap(rows, r => r.empresa_operadora, "cantidad", 6), "#1d4ed8")}
             </div>
             ${renderTableBlock(rows, cols, q, "osiptel_reclamos.csv", paint)}
           `;
